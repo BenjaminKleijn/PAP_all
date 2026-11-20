@@ -1,0 +1,20 @@
+\documentclass{article}
+\usepackage{siunitx}
+\sisetup{
+  separate-uncertainty=true, uncertainty-descriptor-mode = subscript
+}
+\begin{document}
+
+\[\num{1.2(3)(4)}\]   % works
+\[\num{1.2(0)}\]      % works
+
+% \[\num{1.2(3)(0)}\]  % crashes
+
+\[\num[uncertainty-descriptors = {sys}]{1.2(3)}\] % doesn't print (sys)
+% \[\num[uncertainty-descriptors = {sys,stat}]{1.00(2)(0)}\]    % crashes
+
+\[\num[uncertainty-descriptors = {sys,stat}]{1.2(3)(4)}\]    % default, both errors given
+
+% manual alternative
+\[1.2\pm0.3_{\text{sys}}\]
+\end{document}

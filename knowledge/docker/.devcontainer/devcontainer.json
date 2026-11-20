@@ -1,0 +1,25 @@
+// download docker and dev container extension for VS code
+// setup .devcontainer structure in the desired folder
+// configure .json to use desired images
+// open folder in vs code and press F1 (oder Strg + Shift + P / Cmd + Shift + P).
+// Wähle Dev Containers: Reopen in Container.
+
+{
+  "name": "TeX Live (Official Container)",
+  "image": "texlive/texlive:latest", // this is the image name that can be found on the docker website, (FROM) texlive/texlive:latest pulls that image from DockerHub
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "james-yu.latex-workshop"
+      ],
+      "settings": {
+        "editor.formatOnSave": true, // automatic formatting (intending code blocks sheeeesh)
+        "latex-workshop.formatting.latex": "latexindent", //formatting program for above
+        "latex-workshop.latex.autoBuild.run": "onSave", //save = build
+        "latex-workshop.linting.chktex.enabled": true //checks for small typos and bracket issues and flags them
+      }
+    }
+  }
+//   "remoteUser": "root"
+}

@@ -195,7 +195,7 @@
 
 \RequirePackage{cleveref}                           % \documentclass[ngerman/english] as a global option is passed down as loading option to cleverref. use \crefname{Typ}{Singular}{Plural}: \crefname{figure}{Abb.}{Abb.} \Crefname{figure}{Abb.}{Abb.} % Für den Satzanfang (\Cref), to change those prefix prints (Abbildung 1, Gleichung 1)
                                                 % use \cref to rerence: https://www.namsu.de/Extra/pakete/Cleveref.html 
-\RequirePackage{showkeys}                           % to show labels inside the compiled document
+\RequirePackage{showkeys}                      % to show labels inside the compiled document
 \setlength {\marginparwidth }{2cm}
 \RequirePackage{todonotes}                        % supercool to insert todo reminders, that are displayed in the margins
 
