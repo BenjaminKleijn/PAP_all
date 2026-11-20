@@ -1,0 +1,25 @@
+PAP 2.1 Versuch 211 
+from: FCKNZS4ever@savedemocracy.com  to: bethechange@livelaughlove.com
+sent: 19.02.2026
+subject: Messen der Schwingungs(T_I) - und Schwebungsfrequenz(T_II)
+
+Dear 	,
+weak coupling Länge l=19.20\pm0.10cm
+weak beat: 10T_I=15.81\pm0.14s T_II=69.58\pm0.14s
+0.14s auf Fehleraddition
+
+T_I: wert1 19.04\pm0.10s wert2 34.85\pm0.10s 10 Perioden
+T_II:wert1 17.30\pm0.10s 	wert2 86.78\pm0.10s 1 Periode
+These values were taken with dedication, but I don't think I'll have 
+fun analysing them. 
+
+middle coupling l=29.20\pm0.10cm
+middle beat: 7T_I=10.83\pm0.14s T_II=30.64s \Delta T=0.14s
+T_I:wert 1 9.08\pm0.10s wert2 19.91\pm0.10s wert2-wert => sind 7 Perioden
+
+
+strong coupling l=39.120\pm0.10cm
+strong beat: 3T_I=4.45\pm0.14s T_II=17.00\pm0.14s
+
+T_I: wert1 13.50\pm0.10s wert2 17.95\pm0.10s 3 Perioden
+T_II: wert1 24.56\pm0.10s wert2 41.56\pm0.10s 1 Periode

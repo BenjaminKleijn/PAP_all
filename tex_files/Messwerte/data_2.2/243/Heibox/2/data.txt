@@ -1,0 +1,88 @@
+
+Messung 5kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 2.4436 mV; Sigma Rauschspannung: 0.0098 mV
+
+Messung 5kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 2.4436 mV; Sigma Rauschspannung: 0.0098 mV
+
+Messung 5kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 2.4436 mV; Sigma Rauschspannung: 0.0098 mV
+
+Messung 5kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 2.4436 mV; Sigma Rauschspannung: 0.0098 mV
+
+Messung 5kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 2.4436 mV; Sigma Rauschspannung: 0.0098 mV
+
+Messung 5kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 2.4436 mV; Sigma Rauschspannung: 0.0098 mV
+
+Messung 5kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 2.4436 mV; Sigma Rauschspannung: 0.0098 mV
+
+Messung 5kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 2.4436 mV; Sigma Rauschspannung: 0.0098 mV
+
+Messung 10kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 3.1588 mV; Sigma Rauschspannung: 0.0123 mV
+
+Messung 10kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 3.1588 mV; Sigma Rauschspannung: 0.0123 mV
+
+Messung 15kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 3.1588 mV; Sigma Rauschspannung: 0.0123 mV
+
+Messung 15kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 3.7474 mV; Sigma Rauschspannung: 0.0143 mV
+
+Messung 15kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 3.7474 mV; Sigma Rauschspannung: 0.0143 mV
+
+Messung 15kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 3.7474 mV; Sigma Rauschspannung: 0.0143 mV
+
+Messung 15kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 3.7474 mV; Sigma Rauschspannung: 0.0143 mV
+
+Messung 20kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 4.2562 mV; Sigma Rauschspannung: 0.0158 mV
+
+Messung 20kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 4.2562 mV; Sigma Rauschspannung: 0.0158 mV
+
+Messung 25kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 4.2562 mV; Sigma Rauschspannung: 0.0158 mV
+
+Messung 25kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 4.7182 mV; Sigma Rauschspannung: 0.0184 mV
+
+Messung 25kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 4.7182 mV; Sigma Rauschspannung: 0.0184 mV
+
+Messung 25kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 4.7182 mV; Sigma Rauschspannung: 0.0184 mV
+
+Messung 30kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 5.1399 mV; Sigma Rauschspannung: 0.0207 mV
+
+Messung 30kOhm:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 5.1399 mV; Sigma Rauschspannung: 0.0207 mV
+
+Messung Eigenrauschen Verstärker:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 5.1399 mV; Sigma Rauschspannung: 0.0207 mV
+
+Messung Eigenrauschen Verstärker:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 0.0073 mV; Sigma Rauschspannung: 0.0004 mV
+
+Messung Eigenrauschen Verstärker:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 0.0073 mV; Sigma Rauschspannung: 0.0004 mV
+
+Messung Eigenrauschen Verstärker:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 0.0073 mV; Sigma Rauschspannung: 0.0004 mV
+
+Messung Eigenrauschen Verstärker:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 1.3958 mV; Sigma Rauschspannung: 0.0116 mV
+
+Messung Eigenrauschen Verstärker:
+Anzahl Messungen: 102; Mittelwert Rauschspannung: 1.3958 mV; Sigma Rauschspannung: 0.0116 mV
+
