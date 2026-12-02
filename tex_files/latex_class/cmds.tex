@@ -16,10 +16,15 @@
 % Roman Numbers
 \newcommand{\RNum}[1]{\uppercase\expandafter{\romannumeral #1\relax}}
 
-
+\newcommand{\package}[1]{\textcolor{ForestGreen}{\texttt{\detokenize{#1}}}}
 %% -----------------------------------
 %% |    frequently used math   |
 %% -----------------------------------
+\DeclarePairedDelimiter{\paren}{\lparen}{\rparen} % ( )
+\DeclarePairedDelimiter{\braces}{\lbrace}{\rbrace} % \{ \}
+\DeclarePairedDelimiter{\bracket}{\lbrack}{\rbrack} % [ ]
+
+
 % the differential operator d not cursive, e.g. in \frac{\d x}{\d t} or in \int dx
 \newcommand*\diff{\mathop{}\!\mathrm{d}}      
 

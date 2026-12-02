@@ -1,0 +1,392 @@
+% um alles in der Welt, nutzt SIUNITX. \unit{unit}, \qty{number}{unit}, \qtylist{numbers}{unit}, \qtyrange{number1}{number2}{unit}
+% \num[uncertainty-descriptors = {sys,stat}]{1.2(3)(4)} for mit sys and stat indizierte Fehler
+
+% \renewcommand{\thesubsection}{\thesection.\Roman{subsection}} to change auswertung numberin to roman nubmers, to better indicate which aufgabe your currently working on
+% \renewcommand{\thesubsection}{\thesection.\arabic{subsection}} to change it back to default arabic numbers
+
+% table, subfigure and wrapfigure template to be found in latex_class/small_code_templates.tex
+% \begin{table}[htb]
+%   \centering
+%   \caption{}
+%   \begin{tabularx}{\textwidth}{ZZZZ}
+%     \toprule
+%             \midrule % \cmidrule[0.3pt](l{1.0cm}r{1.5cm}){1-4}
+%     \bottomrule
+%   \end{tabularx}
+% \label{table:}  
+% \end{table}
+
+\subsection{Die Beugungsstruktur des Einfachspaltes}\label{sec:A1}
+\subsubsection{Lage der Maxima und Minima}
+Im Beugungsbild des Einzelspaltes wurde die Pixelposition \(p_n\) der Minima von Ordnung \(n\) in Abhängigkeit zur halben Öffnungsbreite \(b\) des Analysespaltes abgelesen (die Messuhr zeigt nach Skript die halbe Spaltbreite des Analysespaltes an). Aufgrund der Frauenhofernäherung wird der Abstand zwischen Objekt (Einfachspalt) und Interferenzbild genährt als Abstand zwischen der ersten Linse und dem Analysespalt, dieser Abstand entspricht der Brennweite \(f=\qty{8}{\cm}\) der Linse.
+Es existieren zwei Datensets: Die Minimaposition \(p_n(b)\) und die Maximaposition \(P_n\). Unter der Annahme, dass sich der Analsysespalt nicht quer zur Strahlenrichtung verschoben hat, also die Mitte bei beiden Messungen exakt im Strahlengang/Einfachspalt-Verlängerung liegt, so kann \(p_n\) dazu genutzt werden, um die Pixelpositionen \(P_n\) einer Ordnungszahl \(n\) zuzuordnen. 
+Außerdem lassen sich diese Daten (also \(p_n\) und \(p_n(b)\)) nutzen, um mithilfe des destruktive Interferenzgesetzes unter Kleinwinkelnäherung die Breite \(B\) des Einzelspalts zu bestimmen:
+\begin{equation}
+    \label{eq:einfachinterferenz}
+    B\sin\theta_n=n\lambda\quad\text{mit }\tan\theta_n=\frac{x}{f}\approx\sin\theta_n:\quad B=\frac{n\lambda f}{x}
+\end{equation}
+
+Den im Messprotokoll stehenden Daten traue ich nicht, vor allem nicht, zudem verlangt das Skript an keiner Stelle, die Maximapositionen zu erheben, d.h.\ es existieren keine Werte \(P_n\), deren korrespondierende Ordnungszahl man bestimmen könnte. Aus diesem Grund wurden die Extrema \(p_n,P_n\) aus dem als Datei vorliegenden Intensitätsprofil mithile des python packages \package{scipy.signals} erneut erhoben. Die Eichung (Mapping von Pixeln auf Abstand \(x\)) wurde mit dem existierenden Datenset \(p_n(b)\) durchgeführt. 
+
+\xfigure{htbp}{width=\textwidth}{Eingezeichnete_Positionen_Maxima.pdf}{Extrema des Einfachspaltes}{Extrema des Einfachspaltes}
+\FloatBarrier
+
+Durch Auftragen von \(p_n(n)\) (unter Kleinwinkelnäherung ist ein linearer Zusammenhang zu erwarten) und extrahieren der Steigung \(s_\text{ord}=\frac{x[\unit{\pixel}]}{n}=\qty{161(4)}{\pixel\per 1}\) sowie anschließendes Umrechnen mithilfe des Proportionalitätss \(s_{\text{Eich}}=\qty{0.002019(0.000020)}{\mm\per\pixel}\) aus \(p_n(b)\) in \zcref{fig:Eichung_und_ord_max.pdf} (links), kann der Koeffizient \(\frac{n}{2x}=\frac{1}{s_\text{ord}s_{\text{Eich}}}\) bestimmt werden. Die zwei taucht auf, weil zur besseren Bestimmung der Minima-Positionen der Abstand zwischen den symetrischen Extrema in \zcref{fig:Eingezeichnete_Positionen_Maxima.pdf} benutzt wurde, \(x\) ist jedoch nur die einfache Distanz zur Strahlenachse/Position des Hauptmaximums. 
+
+\xfigure{htbp}{width=\textwidth}{Eichung_und_ord_max.pdf}{Eichung und Maxima Ordnungszahlen am Einfachspalt}{Eichung und Maxima Ordnungszahlen am Einfachspalt}
+\FloatBarrier
+
+Damit kann die Spaltbreite (Laser mit \(\lambda=\qty{532}{\nano\m}\)) bestimmt werden zu:
+\begin{align}
+    \label{eq:ergebnisEZ}
+    B=\frac{n}{x}\lambda f=\frac{2\lambda f}{s_{\text{Eich}}s_\text{ord}} && \Delta B=B\sqrt{\frac{\Delta {s_\text{ord}}^{2}}{s_\text{ord}^{2}} + \frac{\Delta{s_{\text{Eich}}}^{2}}{s_{\text{Eich}}^{2}}}&&\tcbhighmath{B=\qty{262(8)}{\micro\m}}
+\end{align}
+
+Durch Kenntnis von \(s_{\text{ord}}\) und Achsenabschnitt \(p_0\) der Gerade \(p_n(n)=s_{\text{ord}}+p_0\) kann unter Kleinwinkelnäherung die Pixelposition der Hauptmaxima aus \zcref{fig:Eingezeichnete_Positionen_Maxima.pdf} mit folgender Formel in eine Ordnungszahl umgerechnet werden und in \zcref{fig:Eichung_und_ord_max.pdf} (rechts) eingezeichnet werden. 
+\begin{equation}\label{eq:pos_maxima}
+    n = \frac{P_n - p_0}{s_\text{ord}}\, , \qquad \Delta n = n \, \sqrt{\frac{\Delta {P_n}^{2}}{\left(P_n - p_0\right)^{2}} + \frac{\Delta p_0^{2}}{\left(P_n - p_0\right)^{2}} + \frac{\Delta {s_\text{ord}}^{2}}{{s_\text{ord}}^{2}}}
+\end{equation}
+Dabei beschreibt $P_n$ wieder den Abstand zweier symetrischer Maxima. 
+Ein Vergleich mit den theoretischen Werten ist durch folgende Betrachtung möglich: Nach Skript \cite[90]{Skript_2.1} folgt die Intensität des Beugungsbilds eines Einfachspalts:
+\begin{equation}
+    I\propto \operatorname{sinc}^2(x_n) \quad \text{mit } x_n=\frac{B}{\lambda}\pi \sin\alpha_n
+\end{equation}
+Bestimmt man die Extrema dieser Funktion:
+\begin{align}
+    \pdb{\operatorname{sinc}^2(x)}{x}&=\frac{2\sin x\cdot\paren{x\cos x - \sin x}}{x^3}=0\notag\\
+     &\implies \sin x= 0 \Leftrightarrow x = k\pi \text{ mit } k\in\mathbb{Z} \quad \Rightarrow\quad d\sin\alpha_n=d\lambda\notag\\
+     &\implies \tan x = x \Rightarrow n=\frac{x_n}{\pi}=\frac{d}{\lambda}\sin \alpha_n,\label{eq:Generatorgleichung}
+\end{align}
+zeigen sich zwei Lösungen: Die erste Lösung ist die bekannte Minima-Bedingung des Einfachspalts. Die zweite Generatorgleichung ergibt durch numerische Bestimmung die  Werte \(x_n\), aus denen dann \(n\) bestimmt werden kann (\(x\) ist nach ein \zcref{eq:einfachinterferenz} mit \(\pi\) skaliertes \(n\)).
+
+\begin{table}[htbp]
+    \sisetup{table-align-uncertainty=true}
+    \caption{Vergleich der experimentell bestimmten Ordnungszahlen (eingezeichnet in \zcref{fig:Eichung_und_ord_max.pdf} rechts) und der theoretischenx Erwartung (nach \zcref{eq:Generatorgleichung}).}
+    \label{table:vergleich_ordnungszahl_theo_ex_einzelspalt}
+    \centering
+    \begin{tabular}{C S[table-format=1.2(2)] S[table-format=1.2]}
+        \toprule
+        n_\text{theo} & \multicolumn{1}{C}{n_{\text{exp}}} & {\(S[\sigma]\)}\\
+        \midrule
+        1.4303 & 1.43 \pm 0.1 & 0.003 \\
+        2.4509 & 2.47 \pm 0.11 & 0.11 \\
+        3.4709 & 3.49 \pm 0.12 & 0.16 \\
+        4.4774 & 4.53 \pm 0.13 & 0.5 \\
+        5.4818 & 5.57 \pm 0.15 & 0.6 \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+Die theoretischen und experimentellen Werte zeigen keine signifikante Abweichung.
+
+\subsubsection{Intensität der exp.\ und theo.\ Maxima}
+Ziel ist es nun, die Intensitäten der Nebenmaxima relativ zum Hauptmaximum zu bestimmen und mit der theoretischen Erwartung zu vergleichen.
+Ausgangspunkt ist die theoretische Intensitätsverteilung $I_{\text{theo}}(x) = I_0\operatorname{sinc}^2(x)$, welche in Python berechnet wird. Diese liefert für die Positionen der Maxima $x_n$ die zugehörigen relativen Intensitäten:
+\begin{equation}\label{eq:I_theo}
+    I_{\text{theo},n} =\operatorname{sinc}^2(n) \coloneqq \frac{\sin^2 (\pi n)}{(\pi n)^2} \mytexteq{\(n=x_n/\pi\)}{} \frac{\sin x_n^2}{x_n^2}
+\end{equation}
+Für die experimentelle Auswertung wird zunächst ein relativer Fehler von $\frac{\Delta I}{I}=\qty{5}{\percent}$ in der Intensitätsmessung angenommen
+Das Hauptmaximum (0. Ordnung, \(n=0\)) und das erste Nebenmaximum wird \zcref{fig:Eingezeichnete_Positionen_Maxima.pdf} (links) entnommen, das 1.\ bis 5. Nebenmaximum sind in derselben Abbildung (rechts) zu entnehmen. \\
+Anschließend wird das erste Nebenmaximum aus der ersten Messreihe bestimmt. Da dieses sowohl links als auch rechts vom Hauptmaximum auftritt, werden beide Werte über das \zcref{eq:arithmetisches_mittel} gemittelt:
+\begin{align}\label{eq:I1_mean}
+    I_1 = \frac{1}{2}\left(I_{1,\text{links}} + I_{1,\text{rechts}}\right) && \Delta {I_1} = \frac{I_1 \cdot 0.05}{\sqrt{2}}.
+\end{align}
+Die relative Intensität des ersten Nebenmaximums ist damit
+\begin{align}\label{eq:rel_I1}
+    \frac{I_1}{I_0}  && \Delta \left({\frac{I_1}{I_0}}\right) = \frac{I_1}{I_0} \cdot \sqrt{
+\left(\frac{\Delta {I_1}}{I_1}\right)^2 +
+\left(\frac{\Delta {I_0}}{I_0}\right)^2
+} && \tcbhighmath[colback=white]{\frac{I_1}{I_0}=\num{0.058(0.005)}}
+\end{align}
+Die Intensitäten der Nebenmaxima der zweiten Messreihe (in der rechten Seite von \zcref{fig:Eingezeichnete_Positionen_Maxima.pdf}) liegen ohne Hauptmaximum (aufgrund von Sättigung) vor. Daher werden zunächst die zugehörigen Intensitäten $I_n^{(2)}$ extrahiert und ebenfalls mit einem relativen Fehler von 5\% versehen.
+Da jedes Nebenmaximum sowohl links als auch rechts auftritt, wird analog wie eben gemittelt.
+Um die zweite Messreihe auf die erste zu skalieren, wird das erste Nebenmaximum, welches sowohl links (1.Messreihe) als auch rechts (2.Messreihe) in \zcref{fig:Eingezeichnete_Positionen_Maxima.pdf} zu sehen ist, als Referenz verwendet. Der Skalierungsfaktor ist das Verhätlnis der Intensität des 1.\ Nebenmaximums links zu rechts. 
+\begin{align}\label{eq:skal}
+    S = \frac{I_1}{I_1^{(2)}} \implies I_n^{(\text{korr})} = I_n^{(2)} \cdot S && \Delta {I_n^{(\text{korr})}} = \Delta {I_n^{(2)}} \cdot S \, .
+\end{align}
+Nun können die relativen Intensitäten bezogen auf das Hauptmaximum berechnet werden
+\begin{align}\label{eq:I_rel}
+    I_{n,\text{rel}} = \frac{I_n^{(\text{korr})}}{I_0} && \Delta {I_{n,\text{rel}}} = I_{n,\text{rel}} \cdot \sqrt{
+\left(\frac{\Delta {I_n^{(\text{korr})}}}{I_n^{(\text{korr})}}\right)^2 +
+\left(\frac{\Delta {I_0}}{I_0}\right)^2
+} \, .
+\end{align}
+Abschließend werden die experimentellen relativen Intensitäten $I_{n,\text{rel}}$ mit den theoretischen Werten $I_{\text{theo},n}$ verglichen:
+% \xfigure{htbp}{width=0.5\textwidth}{relative-Intensität_plot.pdf}{experimentelle vs theoretische relative Intensitäten der Maxima}{Relative Intensitäten gegen ihre Ordnungszahl $n$ im Vergleich zur Theorie.}
+
+\begin{figure}[htbp]
+    \captionsetup{format=plain}
+  \centering
+  % Linke Hälfte: Abbildung
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{relative-Intensität_plot.pdf}
+    \captionof{figure}{rel.\ theo.\ Intensität des Einfachpalts und exp.\ rel.\ Intensität der Maxima des Einfachspalts gegen Minima-Ordnungszahl $n$}
+    \label{fig:relativmaxima}
+  \end{minipage}
+  \hfill
+  % Rechte Hälfte: Tabelle
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+   \begin{tabular}{C S S[table-format=1.3] S[table-format=1.1]}
+      \toprule
+        \text{Ordnung} & {$I_{n,\text{rel}}$} & {$I_{\text{theo},n}$} & {\(S[\sigma]\)}  \\
+        \midrule
+        5 & \num{0.0049(0.0004)} & 0.003 & \num{6} \\
+       4 & \num{0.0069(0.0005)} & 0.005 & \num{4} \\
+       3 & \num{0.0113(0.0009)} & 0.008 &  \num{5} \\
+       2 & \num{0.0227(0.0017)} & 0.016 & \num{5} \\
+       1 & \num{0.058(0.005)} & 0.05 & \num{2.0} \\
+       0 & \num{1.00(0.05)} & 1.0 & \num{0} \\ 
+        \bottomrule
+    \end{tabular}
+    \vspace{1.5cm}
+    \captionof{table}{Vergleich der exp.\ und theo.\ normierten Intensitäten der Maxima des Einfachspalts, dargestellt links}
+    \label{tab:beispiel}
+  \end{minipage}
+\end{figure}
+
+\subsection{Beugungsbild des Doppelspaltes}
+Nach Skript \cite[98]{Skript_2.1} bzw.\ \zcref{eq:doubleBack} mit \(k_y=2\pi/\lambda \sin\alpha\) folgt die Intensität des Doppelspalt-Beugungsbildes der Form:
+\begin{align}
+    I&=\cos^2\paren*{\frac{\pi g}{\lambda} \sin \alpha}\frac{\sin^2\paren*{\frac{\pi d}{\lambda} \sin \alpha}}{\paren*{\frac{\pi d}{\lambda} \sin \alpha}^2}\mytexteq{\(x=\pi d/\lambda \sin\alpha\)}{}\cos^2\paren*{\frac{g}{d}x}\frac{\sin^2x}{x}\\ 
+    &\mytexteq{\(x=n\pi\)}{}\cos^2\paren*{\frac{g}{d}\pi n} \frac{\sin \pi n}{\pi n}=\underbrace{\cos^2\paren*{\frac{g}{d}\pi n}}_{\text{Gitter}}\underbrace{\vphantom{\paren*{\frac{g}{d}\pi n}}\operatorname{sinc}^2n}_{\text{Einzelspalt}}=I(n)
+\end{align} 
+\package{numpy} benutzt die im letzten Schritt genutzte Definition der normierten sinc Funktion. Der Vorfaktor \(4d^2\) wird vernachlässigt, da \(I\) am Ende eh normiert wird.\\
+Beachte: Die genutzte Definition \(x=n\pi\) stammt aus der Einfachspalt-Gleichung für destruktive Inteferenz, d.h.\ \zcref{fig:dooppelspalt_einhüllend} zeigt auf der x-Achse die Minima Ordnungen des EZ. 
+ 
+Es ist also zum Plotten von \(I(n)\) die Bestimmung des Faktors \(g/d\) notwendig, die mit den Messdaten aus Aufgabe 5 durchgeführt werden kann: Es wurde die Zwischengröße \(a\) notiert, die den reinen Abstand der Spalte beschreibt:
+\begin{align}
+    \frac{g}{d}=\frac{a+d}{d} && \Delta \paren*{\frac{g}{d}}=\sqrt{\frac{\Delta {a}^{2} d^{2} + \Delta{d}^{2} a^{2}}{d^{4}}} && \tcbhighmath[colback=white]{\frac{g}{d}=\num{2.31(0.03)}}
+\end{align}
+
+Die experimentellen Pixelpositionen wurden durch Extrahieren des Hauptmaximums zentriert und dann mithilfe der exp.\ Minimuma des EZ auf $n$ geeicht.
+\begin{figure}[htbp]
+    \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Doppelspalt_normiert.pdf} 
+    \caption{theo.\ Intensitätsfunktion des Doppelspaltes und Einfachspaltes}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Doppelspalt_experimentell.pdf}
+    \caption{exp.\ Intensität am Doppelspalt mit theo.\ einhüllenden Einfachspaltfunktion}
+    \label{fig:exp_doppelspalt_einhüllend}
+    \end{subfigure}
+    \caption{theoretische und experimentelle Intensitäten des Doppelspalts mit einhüllender Einzelspaltfunktion}
+    \label{fig:dooppelspalt_einhüllend}
+\end{figure}
+\FloatBarrier
+
+Im Skript wird die Frage gestellt, welche Minima den Nullstellen der Spaltfunktion entsprechen und welche denen der Gitterfunktion. Dies ist in obiger Abbildung links gut zu sehen. Das unterdrückte Maxima liegt bei \(n=\pm1\), \(n\) sind die Positionen der Minima des Einzelspaltes nach \zcref{eq:einfachinterferenz}, die blaue gestrichelte Linien entsprechen also den Minima der Einzelspaltfunktion. Alle anderen roten Punkte sind die Minima der Gitterfunktion bei \(n_0=k\cdot d/g\) mit \(k\in\mathbb{Z}\). Man sieht anhand der schwach eingezeichneten Gitterfunktion, dass es nicht ausreichen würde, die Positionen der Maxima der Gitterfunktion zu berechnen, sondern diese durch die Einzelspaltfunktion verschoben werden. Im rechten Bild sieht man nun die experimentelle Inensität, die um einen kleinen Untergrund bereinigt wurde und deren x-Achse von Pixeln auf \(n\) transformiert wurde: Zuerst Symetrisieren um das Hauptmaximum und dann durch händisches Ablesen der Pixelpositionen der Minima des Einzelspalts (Pixel zwischen Hauptmaxima und 1.\ Minima entsprechen \(n=1\)) auf die Ordnungsskala normiert wurde. Die Abweichungen der Maxima Intensitäten sind in folgender Tabelle berechnet:
+
+\begin{table}[htbp]
+    \sisetup{table-align-uncertainty=true}
+\centering
+\caption{Vergleich der normierten \ exp. und theo.\ Intensitäten der Maxima des Doppelspalts Beugungsbilds (aus \zcref{fig:exp_doppelspalt_einhüllend})}
+\begin{tabular}{S[table-format=1.0] S S[table-format=1.2] S S S[table-format=1.2]}
+    \toprule
+         {\(\text{Index Maxima}\)} & {\( I_{\text{exp}}\)} & {\(I_{\text{theo}}\)} & {abs.Abw.\ } & {proz.Abw.\ \([\unit{\percent}]\)} & {\(S[\sigma]\)}\\\midrule
+       -2 & \num{0.0275(0.0014)} & 0.04 & \num{0.0125(0.0014)} & \num{45(6)} & 9 \\
+       -1 & \num{0.457(0.023)} & 0.5 & \num{0.043(0.023)} & \num{9(6)} & 1.9 \\
+       0 & \num{0.99(0.05)} & 1.0 & \num{0.01(0.05)} & \num{1(6)} & 0.21 \\
+       1 & \num{0.58(0.03)} & 0.5 & \num{0.08(0.03)} & \num{14(6)} & 3 \\
+       2 & \num{0.0393(0.0020)} & 0.04 & \num{0.0007(0.0020)} & \num{2(6)} & 0.4 \\
+\bottomrule
+\end{tabular}
+\label{table:Vergleich_intensitaet_doppel} 
+\end{table}
+\FloatBarrier
+
+\subsection[Fouriersynthese Einfachspalt]{Das Objektbild als Fouriersynthese des Beugungsbildes am Beispiel des Einfachspaltes}
+\label{sec:A3}
+\subsubsection{theoretische Fouriersynthese}
+Nach \zcref{eq:singleBack} ist die modifizierte Spaltfunktion (Rücktransformation) eine Funktion mit zwei Parametern:
+\begin{align}
+    A_{\text{mod}}=A_{\text{mod}}(y;k_y,d) && k_{y,n}=k_0\sin\alpha_n\mytexteq{\(k_0=2\pi/\lambda\)}{\(\sin\alpha_n=n\lambda/d\)}2n\pi/d
+\end{align} 
+mit Variable \(y\), die Richtung quer zur Strahlenachse beschreibt, also den Abstand des untersuchten Punktes zum Hauptmaximum/Spaltmitte; sowie zwei Parametern, dem maximal durch den Analysespalt zugelassenen Wellenvektor \(k_y\) und der Spaltbreite \(d=\qty{267}{\pixel}\). Das zugrundeliegende Integral kann mithilfe der python libary \package{scipy.integrate} numerisch bis zur gewünschten Ordnung \(k_{y,n}\) berechnet werden.\\
+Ein Vergleich mit der experimentell aufgenommenen Intensität erfordert ein quadrieren auf \(I_{\text{theo}}\coloneqq I_{\text{mod}}=A_{\text{mod}}^2(y)\). Damit kann ein rücktransformiertes Spaltbild gezeichnet werden, indem \(I_{\text{theo}}(y)\) für eine gewünschte Definitionsmenge \(y\in Y\) berechnet wird.
+Im vorliegenden Versuch wurde die Spaltbreite in Pixeln erhoben, da die experimentellen Daten auch in \(I_{\text{exp}}(y\;[\unit{\pixel}])\) Pixeln vorliegen, wird die Menge \(Y\) also als Spaltbreite in Pixeln, hier von \(Y=\braces{-d\;[\unit{\pixel}],d[\;\unit{\pixel}]}\) gewählt.\\
+Die Normierung erfolgt mithilfe des Hauptmaximums bei 0 zugelassenen Beugungsordnungen: 
+\begin{align}
+    I_{\text{theo}}(y;k_n)\coloneqq\frac{I_{\text{theo}}(y;k_n)}{I_{\text{theo}}(0;k_0)} && I_{\text{exp}}(y;k_n)\coloneqq\frac{I_{\text{exp}}(y;k_n)}{I_{\text{exp}}(0;k_0)}
+\end{align}
+
+\subsubsection[Objektilder und Analyse der Maxima]{Analyse der Objektbilder des Einzelspaltes nach zugelassenen Ordnungen}
+Wie in obiger Normierung zu erkennen, liegen beschriftete Datensätze \(I_{\text{exp}}(y;k_n)\) vor, bei denen \(n\in\braces{0,1,2,3,\text{alle}}\). Diese werden nun mit entsprechender theoretischer Intensität verglichen. Die experimentellen Daten werden um einen Untergrund \(\min I_{\text{exp}}\) bereinigt und mithilfe der von \package{scipy.signals.find_peaks} gefundenen Positionen der Extrema zentriert (\(n=0:\) Hauptmaximum, \(n=1:\) 1.Minimum, \(n=2:\) Hauptmaximum, usw.), sodass exp.\ und theo.\ übereinandergelegt und direkt verglichen werden können.
+
+Die Position und normierte Intensität der bestimmten Extrema der experimentellen und theoretischen Daten sind in den \zcref{table:Vergleich_positionen_theo_exp,table:Vergleich_intensitäten_theo_exp_fouriersynthese} gelistet und deren Abweichung wurde basierend auf den pauschal wie sonst gesetzten Fehlern von \(\Delta P_\text{exp}=\qty{4}{\pixel}\) und \(\Delta P_\text{theo}=\qty{0}{\pixel}\) sowie \(\Delta I_\text{exp}=\num{0.05}\) und \(\Delta I_{\text{theo}}=0\) berechnet.
+\newpage
+\xfigure{!tbp}{width=\textwidth}{fouriersynthese.pdf}{Fouriersynthese der Objektbilder des Einfachspalts}{Fouriersynthese der Objektbilder des Einfachspalts: exp.\ Objektbild-Intensität bei zugelassener Beugungsordnung \(n\) und numerische berechnete theo.\ Intensität durch numerische Integration des Beugungsbilds bis entsprechendem Wellenvektor \(k_{y,n}\) - nicht nur wortwörtlich ein peak plot hah}
+% --- RECHTES BILD ---
+\tikz[remember picture, overlay] {
+  \node[anchor=north east, opacity=1] at ([xshift=-0.2cm, yshift=-16cm]current page.north east) {
+    \includegraphics[width=2cm]{itsospeak_briile.png}
+  };
+}
+% --- LINKES BILD ---
+\tikz[remember picture, overlay] {
+  \node[anchor=north west, opacity=1] at ([xshift=0.2cm, yshift=-20cm]current page.north west) {
+    \includegraphics[width=2cm]{peak2.png}
+  };
+}
+In \zcref{fig:fouriersynthese.pdf} (unteres rechtes Bild) wurden alle Intensitätskurven geplottet: Gut erkennbar ist, dass bis auf die 2 Ordnungen-Kurve alle experimentellen Kurven im Mittel übereinstimmen. Bei den theoretischen ist die Fourier\emph{synthese} perfekt erkennbar - die Kanten werden durch höherfrequente Fourierkomponenten immer schärfer, das überhöhte Maximum bei 0 Ordnungen wird vermindert, etc.\ sodass die rot eingezeichnete Kurve (die Entwicklung bei mehr Komponenten wird durch geringere Deckkraft veranschaulicht) genau im Mittel aller anderen blauen Kurven liegt.
+
+\begin{table}[htbp]
+\setlength{\tabcolsep}{10pt}
+\centering
+\sisetup{table-align-uncertainty=true}
+\caption{Vergleich der exp.\ und theo.\ Pixelpositionen der Maxima der Objektbilder aus \zcref{fig:fouriersynthese.pdf} nach Fouriersynthese des Einfachspalts}
+\begin{tabularx}{\textwidth}{S[table-format=1.0] S S[table-format=3.1] S S Z}
+    \toprule
+        {Maximum} & {\(P_{\text{exp}}\; [\unit{\pixel}]\)} & {\(P_{\text{theo}}\; [\unit{\pixel}]\)}&{\(\text{abs.Abw.}[\unit{\pixel}]\)} & {\(\text{proz.Abw.}[\unit{\percent}]\)} & S[\sigma] \\\midrule\addlinespace
+        \multicolumn{6}{c}{0 Ordnungen}\\\cmidrule(l{6cm}r{6cm}){1-6}
+       0 & \num{0(4)} & \num{-1.3} & \num{1(4)} & 0 & \num{0.4} \\
+       \cmidrule(l{1cm}r{1cm}){1-6}
+\addlinespace
+        \multicolumn{6}{c}{1 Ordnungen}\\\cmidrule(l{6cm}r{6cm}){1-6}
+        -1 & \num{-64(4)} & \num{-70} & \num{6(4)} & \num{9(7)} & \num{1.5} \\
+       -1 & \num{64(4)} & \num{70} & \num{6(4)} & \num{9(7)} & \num{1.5} \\
+       \cmidrule(l{1cm}r{1cm}){1-6}
+\addlinespace
+        \multicolumn{6}{c}{2 Ordnungen}\\\cmidrule(l{6cm}r{6cm}){1-6}
+       -1 & \num{-86(4)} & \num{-90} & \num{4(4)} & \num{5(5)} & \num{1.0} \\
+       0 & \num{0(4)} & \num{-1.3} & \num{1(4)} & 0 & \num{0.4} \\
+       1 & \num{86(4)} & \num{90} & \num{4(4)} & \num{5(5)} & \num{1.0} \\
+       \cmidrule(l{1cm}r{1cm}){1-6}
+\addlinespace
+        \multicolumn{6}{c}{3 Ordnungen}\\\cmidrule(l{6cm}r{6cm}){1-6}
+       -2 & \num{-91(4)} & \num{-100} & \num{9(4)} & \num{10(5)} & \num{2.3} \\
+       -1 & \num{-30(4)} & \num{-30} & \num{0(4)} & 0 & \num{0} \\
+       1 & \num{34(4)} & \num{30} & \num{4(4)} & \num{12(12)} & \num{1.0} \\
+       2 & \num{102(4)} & \num{100} & \num{2(4)} & \num{2(4)} & \num{0.5} \\
+\bottomrule
+\end{tabularx}
+\label{table:Vergleich_positionen_theo_exp} 
+\end{table}
+
+Was haben diese eingezeichnete Intensitätlinien (hat ewig gedauert, die Peaks richtig zu finden) und Tabellen jetzt gebracht außer Stunden verschwendeteter Lebenszeit? - at least einen meme.
+
+Eine wichtige Beobachtung ist, dass die Abweichung der Positionen nicht besonders aussagekräftig ist, da durch die anhand der Extrema vorgenommene Zentrierung diese teilweise per Konstruktion auf die theoretische Position gelegt wurden. 
+
+\begin{table}[htbp]
+\setlength{\tabcolsep}{14pt}
+\centering
+\sisetup{table-align-uncertainty=true}
+\caption{Vergleich der exp.\ und theo.\ normierten Intensitätswerte der Maxima der Objektbilder aus \zcref{fig:fouriersynthese.pdf} nach Fouriersynthese des Einfachspalts}
+\begin{tabularx}{\textwidth}{S[table-format=1.0] S S S S Z}
+    \toprule
+        {Maximum} & {\(I_{\text{exp}}\)} & {\(I_{\text{theo}}\)}&{\(\text{abs.Abw.}\)} & {\(\text{proz.Abw.}[\unit{\percent}]\)} & S[\sigma] \\\midrule\addlinespace
+        \multicolumn{6}{c}{0 Ordnungen}\\\cmidrule(l{6cm}r{6cm}){1-6}
+       0 & \num{1.00(0.05)} & \num{1.0} & \num{0.00(0.05)} & 0 & \num{0} \\
+       \cmidrule(l{1cm}r{1cm}){1-6}
+\addlinespace
+        \multicolumn{6}{c}{1 Ordnungen}\\\cmidrule(l{6cm}r{6cm}){1-6}
+       -1 & \num{0.99(0.05)} & \num{0.9} & \num{0.09(0.05)} & \num{9(6)} & \num{1.8} \\
+       -1 & \num{0.95(0.05)} & \num{0.9} & \num{0.05(0.05)} & \num{5(6)} & \num{1.0} \\
+       \cmidrule(l{1cm}r{1cm}){1-6}
+\addlinespace
+        \multicolumn{6}{c}{2 Ordnungen}\\\cmidrule(l{6cm}r{6cm}){1-6}
+        -1 & \num{0.76(0.05)} & \num{0.9} & \num{0.14(0.05)} & \num{18(7)} & \num{3} \\
+       0 & \num{0.66(0.05)} & \num{0.8} & \num{0.14(0.05)} & \num{21(8)} & \num{3} \\
+       1 & \num{0.75(0.05)} & \num{0.9} & \num{0.15(0.05)} & \num{20(7)} & \num{4} \\
+       \cmidrule(l{1cm}r{1cm}){1-6}
+\addlinespace
+        \multicolumn{6}{c}{3 Ordnungen}\\\cmidrule(l{6cm}r{6cm}){1-6}
+       -2 & \num{1.00(0.05)} & \num{0.9} & \num{0.10(0.05)} & \num{10(6)} & \num{2.0} \\
+       -1 & \num{0.93(0.05)} & \num{0.8} & \num{0.13(0.05)} & \num{14(6)} & \num{3} \\
+       1 & \num{0.93(0.05)} & \num{0.8} & \num{0.13(0.05)} & \num{14(6)} & \num{3} \\
+       2 & \num{1.03(0.05)} & \num{0.9} & \num{0.13(0.05)} & \num{13(5)} & \num{3} \\
+\bottomrule
+\end{tabularx}
+\label{table:Vergleich_intensitäten_theo_exp_fouriersynthese} 
+\end{table}
+\FloatBarrier
+
+
+Einzige Beobachtung: Die experimentellen Daten für 2 und 3 Ordnungen zeigen sowohl augenfällig in \zcref{fig:fouriersynthese.pdf} als auch numerisch in \zcref{table:Vergleich_intensitäten_theo_exp_fouriersynthese} statistisch signifikante Abweichungen. Interessanterweise ist bei 2 Ordnungen das experimentelle Signal kleiner als die Theorie, bei allen anderen Ordnungen jedoch größer. Irgendwie muss hier also die Intensität im Versuch gemindert worden sein, keine Ahhung jedoch wie. Das einzig plausible wäre eine Veränderung der Kamerasettings, z.B.\ der Belichtungszeit. Falls alle Bilder chronologisch aufgenommen wurden, dann müsste für die danach wiederkehrende Überhöhung die Einstellung wieder rückgängig gemacht worden sein. Genug des Mutmaßens, aus den Heibox-Dateien ist die Entstehungszeit nicht mehr rekonstruierbar.
+
+Die Antwort auf die Frage im Skript, warum das Hauptmaximum bei mehr Fourierkomponenten nicht heller ist als wenn man nur das nullte hinzunimmt, steckt in der oben beschriebenen Fouriersynthese: Höhere Fourierordnungen beinhalten auch Wellen, die negative Inteferenz am Hauptmaximum erzeugen (siehe \zcref{fig:doppelspaltbild}), wie man dann in der Überlagerung (\zcref{fig:fouriersynthese.pdf} unten rechts) der theoretischen Beugungsbilder von \(\numlist{0;1;2;3;20}\) Fourierordnungen perfekt erkennen kann. 
+
+\subsubsection[Spaltbreite]{Bestimmung der realen Einfachspaltbreite}
+Ist eine unnötige Rechnung fällt mir erst jetzt auf - nevermind. Es werden die experimentell bestimmte Bildweite \(b\), sowie die Bildgröße $B[\unit{\m}]=\mu B[\unit{\pixel}]$ mit der im Skript gegeben Größe eines Pixels \(\mu= \qty{3.45}{\micro\m\per\pixel}\) verwendet. Außerdem wird sich zunutze gemacht, dass die Brennweit $f=\qty{8}{\cm}$ der ersten Linse bekannt ist, die das Beugungsbild in der Fourierbene am Analysespalt fokussiert. Somit können die Gleichungen
+\begin{equation}\label{eq:LGL1}
+    \frac{1}{f} = \frac{1}{b} + \frac{1}{g} \quad\text{und}\quad \frac{b}{g} = \frac{B\mu}{G}
+\end{equation} 
+genutzt werden und zu 
+\begin{align}
+    G = \frac{f\,B\mu}{b-f} && \Delta G=G\sqrt{\frac{\Delta{b}^{2}}{\left(b - f\right)^{2}} + \frac{\Delta{B}^{2}}{B^{2}}}
+&& \tcbhighmath{G=\qty{259(4)}{\micro\m}}
+\end{align}
+umgestellt werden. Dieser Wert ist doch nicht unnötig, denn anscheinend wurde zwischen den Versuchsteilen die Breite (Einfachspalt hatte variierbare Größe) nicht verändert, denn im Vergleich zum Ergebnis in \ref{eq:ergebnisEZ} \(d=\qty{262(8)}{\micro\m}\) ergibt sich eine Abweichung von nur \(\num{0.4}\,\sigma\).
+
+\subsection[Fouriersynthese Doppelspalt]{Das Objektbild als Fouriersynthese des Beugungsbildes
+am Beispiel des Doppelspaltes}
+\label{sec:A4}
+\subsubsection{theoretische Fouriersynthese}
+Die Fouriersynthese des Doppelspaltes wird mithilfe von \zcref{eq:doubleBack} durchgeführt:
+\begin{align}\label{eq:doppelspalt_k_vector}
+    A_{\text{mod}}=A_{\text{mod}}(y;k_y,g,d) && k_{y,n}=k_0\sin\alpha_n\mytexteq{\(k_0=2\pi/\lambda\)}{\(\sin\alpha_n=n\lambda/g\)}2n\pi/g
+\end{align} 
+mit wiederum der Variable \(y\), die Richtung quer zur Strahlenachse beschreibt, also den Abstand des untersuchten Punktes zum Hauptmaximum/Spaltmitte; sowie nun drei Parametern, dem maximal durch den Analysespalt zugelassenen Wellenvektor \(k_y\), dem Spaltabstand \(g=\qty{582}{\pixel}\) und der Spaltbreite \(d=\qty{252}{\pixel}\). Wichtig zu beachten ist, dass die Definition von \(n\) nicht mehr die Ordnungszahl der Minimas beschreibt, sondern die der Maximas, nach der den Doppelspalt definierenden Gleichung für konstruktive Inteferenz \(n\lambda=g\sin\alpha\).
+
+Wie beim Einzelspalt schon gilt: \(I_{\text{theo}}\coloneqq I_{\text{mod}}=A_{\text{mod}}^2(y)\).
+Die Wahl der Definitonsmenge wird auf \(Y=\braces{-g\;[\unit{\pixel}],g\;[\unit{\pixel}]}\) gesetzt.
+
+\subsubsection[Objektilder und Analyse der Maxima]{Analyse der Objektbilder des Doppelspalts nach zugelassenen Ordnungen}
+Die zwei vorliegenden Daten wurden wieder mithilfe ihrer Extrema um die Pixelposition 0 (Strahlenachse) zentriert.
+
+\xfigure{htbp}{width=\textwidth}{fouriersynthese_doppelspalt.pdf}{Fouriersynthese der Objektbilder des Doppelspalts}{Fouriersynthese der Objektbilder des Doppelspalts bei optisch kritischer Beugungsordnung zur Auflösung der Doppelstruktur sowie Beugungsordnung 1}
+\FloatBarrier
+
+Am Plot wird schon augenfällig, dass die Normierung nicht mehr konsistent vorgenommen wurde: Während des Experiments wurden zur besseren Aufnahme des schwierig zu erfassenden gaußförmigen Verlaufs im linken Plot sehr wahrscheinlich die Kameraeinstellungen angepasst, sodass bei den experimentellen Intensitäten eine Normierung auf \(I_{\text{exp}}(k_1)\) nicht sinnvoll ist. Dementsprechend ist ein Vergleich mit normierten theoretischen Intensitäten hinfällig. Für \(n=0.38,1\) werden also die Intensitäten auf ihr jeweils eigenes Maxima normiert. Für den rechten Plot mit Beugungsordnungen von 1 bis 10 sowie in rot 20, wurden die Intensitäten auf das Maximum von \(I_{\text{theo}}(k_{20})\) normiert.
+
+Eine unnötig erstellte Tabelle, in der die 3 Maxima hinsichtlich Position und Intensität verglichen werden, findet sich im Anhang in \zcref{sec:Anhang_tabelle}.
+
+Die entsprechenden Objektbilder, die von der Kamera aufgenommen, dann in Gwiddyon geglättet und um Störsignale bereinigt wurden, und danach durch Mittelung über mehrere Pixelreihen als Grundlage der Intensitätsdaten dienten, sind in der folgenden Abbildung gezeigt:
+\begin{figure}[htbp]
+    \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Aufgabe5_gauss.png} 
+    \caption{Objektbild bei kritischer Ordnungszahl}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Aufgabe5-mit-maxima-beider-spalte.png}
+    \caption{Objektbild bei \(n=1\) zugelassenen Beugungsordnungen}
+    \end{subfigure}
+    \caption{Thorcam-Objektbilder des Doppelspaltes ohne Bereinigung für kleine Beugungsordnungen}
+\end{figure}
+\FloatBarrier
+Für was haben wir die Bilder aufgenommen, wenn sie nicht genutzt werden bruh. Übrigens an alle Menschen die das lesen: Die \verb|.tif| Dateien beinhalten die Daten in den weißen Farbbereichen, dafür müssen die schwarzen Farbwerte heruntergedreht/ausgeblendet werden. Das geht in Gimp im Bereich: Farben -> Werte -> schwarzen Regler im Spektrum ganz nach links schieben (Spektrum auf weiße Informationen begrenzen), dann sieht man die aufgenommen Intensitäten.  
+
+\subsubsection{Bestimmung der kritischen Wellenlänge}
+Nach \zcref{eq:doppelspalt_k_vector} kann der kritische Wellenvektor bestimmt werden, bei der die Doppelstruktur nicht mehr aufgelöst werden kann. Dazu ist die Bestimmung von \(g\) notwendig, dies kann analog zu \zcref{eq:LGL1} gemacht werden, nur ist diesmal \(B=\qty{582}{\pixel}\), die Bildweite bleibt gleich auf \(b=\qty{364(0.05)}{\milli\m}\) (macht auch Sinn, da Position der Linse sich nicht verändert hat und Sensorebene fest montiert ist), damit erhält man \(\tcbhighmath[colback=white]{g=\qty{566(5)}{\micro\m}}\).
+
+Damit kann nun aus der in \zcref{fig:fouriersynthese_doppelspalt.pdf} (links) gezeichneten kritischen Beugungsordnung \(n_{\text{crit}}=\num{0.4(0.04)}\), hier mit pauschalem relativen Fehler von \(\qty{4}{\percent}\) belegt, da nur augenfällig die Korrespondenz der exp.\ und theo.\ Kurve festgelegt wurde; der Wellenvektor bestimmt werden:
+\begin{align}
+    k_{\text{crit}}=\frac{2\pi}{g} n_{\text{crit}} && \Delta k_{\text{crit}} = k_{\text{crit}} \sqrt{\paren*{\frac{\Delta n_{\text{crit}} }{n_{\text{crit}}}}^2+\paren*{\frac{\Delta g }{g^2}}}
+\end{align}
+Zudem kann unter Verwendung von \(\sin\alpha=d/f\) mit der halben Analysespaltbreite \(d\), also der Entfernung des Maximums von der Strahlenachse, auf eine andere Weise der kritische Wellenvektor berechnet werden:
+\begin{align}
+    k_{\text{crit}}^d=\frac{2\pi}{\lambda} \sin\alpha_{\text{crit}} = \frac{2\pi}{\lambda}\frac{d_{\text{crit}}}{f} && \Delta k_{\text{crit}}^d = \frac{2\pi}{\lambda f}\Delta d
+\end{align}
+
+Diese Berechnung kann mit der kritischen Beugungsordnung und dem Bild bei aufgelöster Doppelstruktur durchgeführt werden und ergibt: 
+
+\begin{table}[htbp]
+\centering
+\caption{Vergleich von $k_{\text{crit}}$ und $k_{\text{crit}}^d$}
+\begin{tabularx}{\textwidth}{ZZZZZS[table-format=1.1]}
+    \toprule
+         n_{\text{crit}} & k_{\text{crit}}[\unit{\per\m}] & k_{\text{crit}}^d[\unit{\per\m}] & \text{abs. Abw.}[\unit{\per\m}] & \text{proz. Abw.}[\unit{\percent}] & {\(S[\sigma]\)} \\\midrule
+       0.38 & \num{4400(500)} & \num{1200(800)} & \num{3200(1000)} & \num{73(23)} & \num{4} \\
+       1 & \num{11100(500)} & \num{10300(800)} & \num{800(1000)} & \num{7(9)} & \num{0.9} \\
+\bottomrule
+\end{tabularx}
+\label{table:Vergleich_wvaevetocrr_cirijsgB} 
+\end{table}
+
+Mittlerweile (nach Erstellung von \zcref{sec:dp_diskussion}) wissen wir, dass der für das zweite Bild experimentell eingestellte Werte nicht \(n=1\) war, sondern sehr sicher \(n=1.49\). Damit ergibt sich ein Wellenvektor von \(k_{1.49}=\qty{16500(500)}{\per\m}\), der vom Analysespaltwert \(k^d\) um \(7\;\sigma\) abweicht. Damit ergeben beide Wellenvektorvergleiche sehr hohe Abweichungen. Meine Vermutung ist, dass es an der Genauigkeit der Messuhr des Analysespaltes scheitert; eine kleine Abweichung der Brennweite kann auch vorliegen. 

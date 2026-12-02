@@ -1,0 +1,113 @@
+\subsection{Motivation}
+Das mächtige mathematische Werkzeug der Fouriertransformationen wird zur Analyse von Schwingungen, dem Lösen von Differentialgleichungen, der Verarbeitung von Signalen oder der Bildbearbeitung eingesetzt.
+Besonders finden sie in der \emph{Fourieroptik} Anwendung: Mithilfe der Fourieranalyse lässt sich die Ausbreitung von Licht und die Interaktion mit optischen Systemen wie Gittern, Linsen oder Blenden beschreiben.
+
+\subsection{Ziele des Versuches}
+In diesem Versuch sollen die Beugungsmuster und Objektbilder eines Diodenlasers an Einzel- und Doppelspaltanordnungen untersucht werden und mit den theoretischen Vorhersagen der Fourieroptik verglichen werden. Ziel ist es, die grundlegenden Zusammenhänge zwischen der realen Spaltgeometrie in der Objektebene und dem resultierenden Beugungsbild in der Fourierebene zu verstehen. Besonders wichtig ist hierbei das Resultat per Fourieranalyse der Lichtwellenbeugung, dass das Beugungsbild eines Spaltes der Fouriertransformierten seiner Öffnungsfunktion entspricht. 
+
+\subsection{Versuchsaufbau und Geräte}
+% Versuchsaufbau.png
+\xfigure{htbp}{width=0.9\textwidth}{Versuchsaufbau}{Versuchsaufbau/Geräte \autocite{Skript_2.1}}{Versuchsaufbau/Geräte \autocite{Skript_2.1}}
+
+\begin{enumerate}[noitemsep]
+    \item Diodenlaser 532 nm
+    \item Graufilter
+    \item Ein Satz Beugungsobjekte: Einstellbarer und rotierbarer Einfachspalt, Doppelspalt, Gitter, Kreuzgitter, Spalt mit gaussförmigem Transmissionsprofil
+    \item sphärische Linsen für Fokussieren der Fourierebene und des Beugungsbilds
+    \item Strahlteiler
+    \item Spiegel
+    \item Symmetrisch öffnender Analysierspalt
+    \item Modenblende
+    \item CMOS-Kamera zur Aufnahme von Beugungs- und Objektbildern, sowie PC mit Programm Thorcam
+    \item Schirm
+\end{enumerate}
+
+\subsection[Theoretische und technische Grundlagen]{Theoretische und technische Grundlagen \autocite{Skript_2.1}}
+\subsubsection{Beugung von Wellen (nach Frauenhofer)}
+Trifft kohärentes Licht der Wellenlänge \(\lambda\) auf ein Hindernis oder eine Öffnung, deren Ausdehnung in der Größenordnung der Wellenlänge liegt, so kommt es zur Beugung. Nach dem huygensschen Prinzip kann jeder Punkt der Öffnung als Quelle einer Elementarwelle betrachtet werden. Die Überlagerung dieser Elementarwellen führt zu Interferenzmustern, die als Beugungsbilder beobachtet werden. 
+
+Für den vorliegenden Versuch wird ausschließlich die Fraunhofer-Beugung betrachtet, bei der sowohl die Lichtquelle als auch die Beobachtungsebene effektiv im Unendlichen liegen: Für kleine Spaltbreiten (im Verhältnis zu Bild- und Gegenstandsweiten) wird parallele Ausbreitung der Lichstrahlen angenommen. Praktisch wird dies durch Linsen realisiert, die paralleles Licht erzeugen und wieder fokussieren. Unter diesen Bedingungen vereinfacht sich die Beschreibung der Beugung erheblich, da die Feldstärke in der Beobachtungsebene durch eine Fouriertransformation der Öffnungsfunktion des Spalts gegeben ist.
+
+% \begin{wrapfigure}{r}{0.35\textwidth}
+% \includegraphics[width=0.9\linewidth]{Hoffmanapperat.png} 
+% \caption{}
+% \label{fig:}
+% \end{wrapfigure}
+
+\subsubsection{Die Theorie der Fouriertransformation}
+Die Fouriertransformation ermöglicht es, eine Funktion als Überlagerung harmonischer Schwingungen darzustellen. Für eine zeit- oder ortsabhängige Funktion \( f(t) \) lautet die kontinuierliche Fouriertransformation
+\begin{equation}\label{eq:fourierTrafo}
+    \mathfrak{F}[f](\omega) = \int_{-\infty}^{\infty} f(t)\, e^{-i\omega t}\, \diff t
+\end{equation}
+und die Rücktransformation ergibt
+\begin{equation}\label{eq:fourierInv}
+    f(t) = \frac{1}{2\pi} \int_{-\infty}^{\infty} \mathfrak{F}[f](\omega)\, e^{i\omega t}\, \diff \omega .
+\end{equation}
+Die Fouriertransformierte beschreibt die Gewichtung der jeweiligen Frequenzen im ursprünglichen Signal. Werden bei der Rücktransformation hohe Frequenzen abgeschnitten, so verliert das rekonstruierte Signal an Details. Genau dieses Verhalten wird im Versuch genutzt, um die Bedeutung hoher Raumfrequenzen für die Abbildung eines Spalts zu demonstrieren.
+
+\subsubsection{Zusammenhang des Frauenhofer Beugungsbildes und der Fouriertransformation anhand von Einfach- und Doppelspalt}
+Für eine zweidimensionale Öffnung mit Öffnungsfunktion \( A(y,z) \) ergibt sich die Feldstärke \(E\) im Fernfeld zu
+\begin{equation}\label{eq:fraunhofer}
+    E(k_y, k_z) = \iint A(y,z)\, e^{-i(k_y y + k_z z)}\, \diff y\, \diff z ,
+\end{equation}
+wobei \( k_y \) und \( k_z \) die transversalen Komponenten des Wellenvektors darstellen. Dies entspricht exakt der zweidimensionalen Fouriertransformation der Öffnungsfunktion. Die beobachtete Intensität ist dann
+\begin{equation}\label{eq:intensity}
+    I(k_y, k_z) = |E(k_y, k_z)|^2 .
+\end{equation}
+Damit ist das Beugungsbild die Fouriertransformierte des Spalts, und das Objektbild kann durch Rücktransformation rekonstruiert werden, sofern alle Raumfrequenzen vorhanden sind.
+
+\paragraph{Beschreibung des Einfachspaltes}
+Ein Einzelspalt der Breite \( d \) wird durch eine rechteckige Öffnungsfunktion beschrieben:
+\[
+    A(y) =
+    \begin{cases}
+        1, & |y| \le d/2 \\
+        0, & |y| > d/2 .
+    \end{cases}
+\]
+Der Spalt wird als \(z\)-Richtung wird unendlich ausgedehnt angenommen, wodurch keine Beugung in diese Richtung stattfindet, wodurch \(k_z=0\). Die Fouriertransformierte der Spaltfunktion dieser Funktion ergibt
+\begin{equation}\label{eq:singleFT}
+    \mathfrak{F}[A](k_y) \coloneqq F(k_y) = \int_{-d/2}^{d/2}A(y)  e^{-i k_y y} \diff y = d\, \mathrm{sinc}\!\left(\frac{k_y d}{2}\right)
+\end{equation}
+mit der Definition \( \operatorname{sinc}x = \frac{\sin x}{x} \). Die Intensitätsverteilung des Beugungsbildes lautet damit
+\begin{equation}\label{eq:singleIntensity}
+    I(k_y) = d^2\, \mathrm{sinc}^2\!\left(\frac{k_y d}{2}\right).
+\end{equation}
+Die Nullstellen/Minima treten bei
+\begin{equation}\label{eq:singleZeros}
+    k_{y,n} = k_0 \sin \alpha_n = \frac{2\pi n}{d}  
+\end{equation}
+auf. Wird die Rücktransformation nur bis zu einer maximalen Wellenvektor \( k_{\text{max}} \) ausgeführt, so ergibt sich das modifizierte Objektbild
+\begin{multline}\label{eq:singleBack}
+   \mathfrak{F}^{-1} [F(k_y)] (y) = A_\text{mod}(y) = \frac{1}{2\pi} \int_{-k_{\text{max}}}^{k_{\text{max}}} F(k_y) e^{ik_yy}\diff k_y=\frac{1}{2\pi}\bracket*{\int_{-k}^{0}\dots+\int_{0}^{k}\dots}\\
+   =\frac{1}{2\pi}\bracket*{\int_{k}^{0}F(-k_y)e^{-ik_yy}\diff(-k_y)+\int_{0}^{k}\dots}
+    \\\mytexteq{\(F(k_y)=F(-k_y)\)}{}
+%    \frac{1}{2\pi} \bracket*{\int_{0}^{k_{\text{max}}}F(k_y)e^{-ik_yy}\diff k_y+\int_{0}^{k_{\text{max}}}F(k_y)e^{ik_yy}\diff k_y} \\
+   \frac{d}{2\pi} \int_{0}^{k_{\text{max}}} F(k_y) \frac{e^{-ik_yy}+e^{ik_yy}}{2}\diff k_y\\
+   =\frac{d}{\pi}\int_{0}^{k_{\text{max}}} \mathrm{sinc}\!\left(\frac{k_y d}{2}\right)\cos(k_y y)\, \diff k_y .
+\end{multline}
+
+Das Abschneiden hoher Raumfrequenzen führt zu einer Glättung des Objektbildes und einem Verlust an Auflösung, d.h.\ dem Verlust von Kanteninformationen und Kantensteilheit.
+
+\paragraph{Beschreibung des Doppelspaltes}
+Ein Doppelspalt besteht aus zwei identischen Einzelspalten der Breite \( d \), deren Mittelpunkte um den Abstand \( g \) voneinander getrennt sind:
+\[
+    A(y) =
+    \begin{cases}
+        1, & y\in \braces{-\frac{g}{2}-\frac{d}{d},-\frac{g}{2}+\frac{d}{2}} \cup \braces{\frac{g}{2}-\frac{d}{2},\frac{g}{2}+\frac{d}{2}} \\
+        0, & \text{sonst} .
+    \end{cases}
+\]
+Die Fouriertransformierte ergibt sich zu
+\begin{equation}\label{eq:doubleFT}
+    \mathfrak{F}[A](k_y) = \int_{-\frac{g}{2}-\frac{d}{2}}^{\dots}e^{ik_yy}\diff y+\int_{\dots}^{\dots}\dots=2d\cos\!\left(\frac{k_y g}{2}\right)\,\mathrm{sinc}\!\left(\frac{k_y d}{2}\right).
+\end{equation}
+Die Intensität ist damit
+\begin{equation}\label{eq:doubleIntensity}
+    I(k_y) = 4 d^2 \cos^2\!\left(\frac{k_y g}{2}\right)\, \mathrm{sinc}^2\!\left(\frac{k_y d}{2}\right).
+\end{equation}
+Die Einhüllende wird durch den Einzelspalt bestimmt, während die feine Struktur durch den Abstand \( g \) entsteht. Für die Rücktransformation unter Begrenzung der Raumfrequenzen gilt analog
+\begin{equation}\label{eq:doubleBack}
+    A_\text{mod}(y) = \int_{0}^{k_{\text{max}}} \cos\!\left(\frac{k_y g}{2}\right)\, \mathrm{sinc}\!\left(\frac{k_y d}{2}\right)\cos(k_y y)\, \diff k_y .
+\end{equation}
+Wird \( k_{\text{max}} \) so gewählt, dass die Maxima erster Ordnung abgeschnitten werden, verschwindet die Doppelspaltstruktur vollständig, dies erlaubt eine experimentelle Bestimmung des Spaltabstands. Ansonsten sorgt ein Ausblenden der durch \(k_y\) repräsentierten höheren Beugungsordnungen, für eine zunehmende Kantenunschärfe. 

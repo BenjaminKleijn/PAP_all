@@ -1,0 +1,47 @@
+\section{Abweichungen exp.\ und theo.\ Intensität sowie Position der Maxima bei der Fouriersynthese des Doppelspalts}
+\label{sec:Anhang_tabelle}
+Die Unsicherheiten zur Bestimmung der Abweichungen in Pixelposition und Intensität sind die selben wie beim Einzelspalt, damit ergeben sich folgende Werte. Sehr unnötige Tabelle, da per Konstruktion der Normierung und Zentrierung die Intensitätsabweichung bei egal welchen gewählten \(n\) gleich bleiben wird. Einzig die Position kann untersucht werden. 
+
+\begin{table}[htbp]
+\setlength{\tabcolsep}{10pt}
+\centering
+\sisetup{table-align-uncertainty=true}
+\caption{Vergleich der exp.\ und theo.\ Pixelpositionen der Maxima der Objektbilder aus \zcref{fig:fouriersynthese_doppelspalt.pdf} nach Fouriersynthese des Doppelspalts}
+\begin{tabularx}{\textwidth}{S[table-format=1.0] S S[table-format=3.1] S S Z}
+    \toprule
+        {Maximum} & {\(P_{\text{exp}}\; [\unit{\pixel}]\)} & {\(P_{\text{theo}}\; [\unit{\pixel}]\)}&{\(\text{abs.Abw.}[\unit{\pixel}]\)} & {\(\text{proz.Abw.}[\unit{\percent}]\)} & S[\sigma] \\\midrule\addlinespace
+        \multicolumn{6}{c}{0 Ordnungen}\\\cmidrule(l{6cm}r{6cm}){1-6}
+       0 & \num{0(4)} & \num{-0.3} & \num{0(4)} & 0 & \num{0.08} \\
+       \cmidrule(l{1cm}r{1cm}){1-6}
+\addlinespace
+        \multicolumn{6}{c}{1 Ordnungen}\\\cmidrule(l{6cm}r{6cm}){1-6}
+        -1 & \num{-287(4)} & \num{-300} & \num{13(4)} & \num{4.5(1.4)} & \num{4} \\
+       1 & \num{287(4)} & \num{300} & \num{13(4)} & \num{4.5(1.4)} & \num{4} \\
+\bottomrule
+\end{tabularx}
+\label{table:Vergleich_positionen_theo_exp_doppelspalt} 
+\end{table}
+
+\begin{table}[htbp]
+\setlength{\tabcolsep}{14pt}
+\centering
+\sisetup{table-align-uncertainty=true}
+\caption{Vergleich der exp.\ und theo.\ normierten Intensitätswerte der Maxima der Objektbilder aus \zcref{fig:fouriersynthese_doppelspalt.pdf} nach Fouriersynthese des Doppelspalts}
+\begin{tabularx}{\textwidth}{S[table-format=1.0] S S S S Z}
+    \toprule
+        {Maximum} & {\(I_{\text{exp}}\)} & {\(I_{\text{theo}}\)}&{\(\text{abs.Abw.}\)} & {\(\text{proz.Abw.}[\unit{\percent}]\)} & S[\sigma] \\\midrule\addlinespace
+        \multicolumn{6}{c}{0 Ordnungen}\\\cmidrule(l{6cm}r{6cm}){1-6}
+       0 & \num{1.00(0.05)} & \num{1.0} & \num{0.00(0.05)} & 0 & \num{0} \\
+       \cmidrule(l{1cm}r{1cm}){1-6}
+\addlinespace
+        \multicolumn{6}{c}{1 Ordnungen}\\\cmidrule(l{6cm}r{6cm}){1-6}
+       -1 & \num{0.78(0.05)} & \num{1.0} & \num{0.22(0.05)} & \num{28(7)} & \num{5} \\
+       1 & \num{1.00(0.05)} & \num{1.0} & \num{0.00(0.05)} & 0 & \num{0} \\
+\bottomrule
+\end{tabularx}
+\label{table:Vergleich_intensitäten_theo_exp_fouriersynthese_doppelspalt} 
+\end{table}
+\FloatBarrier
+
+\section{Code-Anhang}
+Die Code-pdf ist so groß, dass es unsinnig ist, sie hier anzufügen. Sie ist als \verb|233_Code.jpynb| und \verb|233_Code.pdf| im Heibox Ordner abgelegt.

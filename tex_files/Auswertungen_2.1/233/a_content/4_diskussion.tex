@@ -1,0 +1,77 @@
+
+\subsection{Vergleich Einzelspaltbreite}
+Der Sinn der ersten Aufgabe erschließt sich mir nicht ganz, die einzige spannende Erkenntnis ist die Übereinstimmung mit dem nach dem optischen Abbildungsgesetz berechneten Wert, wie in der Auswertung beschrieben, ergeben sich konsistente Ergebnisse mit einer Abweichung von lediglich \(0.4\,\sigma\).
+
+\subsection{Fouriersynthese Einzelspalt}
+Im Vergleich zum vollständig geöffneten Analysespalt (natürlich werden durch die Linse und den Analysespaltrahmen Ordnungen ausgeblendet), wurde in \zcref{fig:fouriersynthese.pdf} unten links, die theoretische Intensität bei 20 zugelassenen Beugungsordnungen geplotted.
+
+Man sieht an den durch \package{signal.find_peaks} gefundenen theo.\ Pixelpositionen der Maxima des Einfachspaltbeugungsbilds, die in \zcref{table:Vergleich_positionen_theo_exp} aufgelistet sind, dass diese teilweise nicht stimmen. Das Hauptmaximum bei 0 Ordnungen wurde bei \(P_{\text{theo},0}=\qty{-1.3}{\pixel}\) erkannt, was offensichtlich falsch ist. AHH nevermind, das liegt daran, dass das array, in dem die theo.\ Intensitästwerte gespeichert sind, nicht fein bzw.\ kontinuierlich genug ist, auf die Position \(\qty{0}{\pixel}\) gar kein Datenpunkt fällt, der von \verb|find_peaks| erkannt werden kann. Die Funktion interpoliert nicht. Man könnte natürlich jetzt händisch eingreifen, aber das ist wahrlich zu viel des guten. Gibt es eine bessere Option zur Peakfindung?
+
+\subsection{Fouriersynthese am Doppelspalt}
+\label{sec:dp_diskussion}
+\paragraph{Ausblenden von Beugungsordnungen}
+Der Begriff \enquote{Beugungsordnung} \(n\) wurde sowoh für Minimaordnung beim Einfachspalt als auch Maximaordnung beim Doppelspalt genutzt und stiftet somit für Verwirrung. Man muss sich bewusst machen, in welchem Zusammenhang es bei beiden Spalten mit den Intensitätsmaxima steht, um eine Aussage darüber treffen zu können, ob im Experiment entsprechend den gewünschten Fourierkomponenten korrekt ausgeblendet wurde. Das Integral der Rücktransformation ist so definiert, dass es bis zu einem gewissen \(k_n\) läuft, wobei \(n\) beim Einfachspalt Minimas beschreibt, beim Doppelspalt Maxima. Das Integral schneidet alle höheren Wellenvektoren beim entsprechenden Wert ab.
+
+\begin{figure}[htbp]
+    \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Einfachspaltbild.pdf} 
+    \caption{Einfachspaltbild: \(n\) beschreibt die Lage der Minima}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Doppelspaltbild.pdf}
+    \caption{Doppelspaltbild: \(n\) beschreibt die Lage der Maxima; in grün der Integrand der Rücktrafo, um negative Inteferenz zu veranschaulichen}
+    \label{fig:doppelspaltbild}
+    \end{subfigure}
+    \caption{Bedeutungn von \enquote{Beugungsordnungen} \(n\) im Einfach- und Doppelspaltbild}
+    \label{fig:Spaltbilder}
+\end{figure}
+\FloatBarrier
+
+Beim Einfachspalt stimmt die Beschreibung \enquote{\(k_n\) Fourierkomponenten einblenden} mit der Erwartung überein, dass einfach entsprechend \(n\) Maxima komplett mitgenommen werden. Der Analysespalt wurde also so eingestellt, dass exakt bei den roten Punkten, den Minima, cuttet.
+
+Im Doppelspaltbild hingegen bedeutet \enquote{\(k_n\) Fourierkomponenten} zu nutzen, dass alle Wellenvektoren innerhalb der gestrichelten Maximalinien zur Rücktransformation zugelassen werden. D.h.\ im Kontext des Doppelspalts bedeuten \(n\) Beugungsordnungen, dass der Analysespalt genau in der Mitte eines Maximas (auf den gestrichelten Linien) geschlossen werden müsste. Das ist offensichtlich händisch und per Augen unmöglich, da beim Einstellen des Analysespaltes nur äußerst schwer sichtbar ist, welche Beugungsordnungen ausgeblendet wurden, und vor allem ist es unmöglich, exakt die Mitte zu treffen. Deswegen ist die Messung deutlich ungenauer und kein genauer Vergleich zwischen exp.\ und theo.\ möglich.
+Die Plots in \zcref{fig:fouriersynthese_doppelspalt.pdf} zeigen auch sehr gut, dass im Gegensatz zum Einfachspalt nur noch geeyeballed Theorie und Experiment miteinander in Verbindung gebracht wurden konnten.
+
+Die wichtige Beobachtung aus dem Doppelspaltbild ist die Lage des ersten Minimums: Dies lässt sich mit \package{signal.find_peaks} finden und bestimmt sich zu \(\tcbhighmath{n_{\text{crit}}=\num{0.49}}\). Das zweite Minima befindet sich bei \(n=\num{1.49}\). Mit diesen zwei neuen Werten kann nach der Überlegung, dass die kritische Messung diejenige sein sollte, die gerade nur den gesamten Peak des Hauptmaximums zulässt, sodass gerade so noch keine Informationen über die Doppelstruktur (\(n_{\text{Doppel}}>\num{0.49}\)) zugelassen werden, nun erneut ein Plot gezeichnet und auf potenziell bessere Übereinstimmung untersucht werden. Übrigens sieht man im Doppelspaltbild auch den Integranden der Rücktransformation \(F\) eingezeichnet - die Rücktrafo wird mithilfe von \(I_{\text{objekt}}propto\bracket{\int_{0}^{k_n}F(k)\diff k}^2\) NICHT mit \(\int_{0}^{k_n}F(k)^2\) gemacht. So sieht man jetzt auch gut, warum die Intensität bei \(y=0\) sinkt, sobald Wellenvektoren außerhalb des Minimums mitgenommen werden.
+
+\xfigure{htbp}{width=\textwidth}{fouriersynthese_doppelspalt_neuewerte.pdf}{Fouriersynthese der Objektbilder des Doppelspalts mit neuen \(n\) Werten}{Fouriersynthese der Objektbilder des Doppelspalts Beugungsordnung mit theoretisch bestimmten Werten für \(n\)}
+
+UFFFI. Die automatische Tabellengenerierung nimmt nicht fehlerbehaftete Werte - wie die Positionen der theoretischen Maxima - und rundet sie nach den Regeln der signifikanten Stelle, aus \(n=\num{277}\) wird damit \(n=\num{300}\). Deswegen unterscheiden sich die Tabellen nicht - gefixt. Da die Intensitätskurven so normiert werden, dass das Maximum im kritischen Plot bei 1 liegt, und die experimentellen Daten so zentriert werden, dass das Maximum, was nach Normierung auch bei 1 liegt, sind also per Konstruktion die Peaks im kritischen Plot am selben Punkt. Deswegen werden sie nicht nochmal in einer Tabelle dargestellt. Gleiches gilt für die Intensität der Peaks bei Auflösung der Doppelstruktur (mittiger Plot). 
+
+\begin{table}[htbp]
+\setlength{\tabcolsep}{10pt}
+\centering
+\sisetup{table-align-uncertainty=true}
+\caption{Vergleich der exp.\ und theo.\ Pixelpositionen der Maxima der Objektbilder aus \zcref{fig:fouriersynthese_doppelspalt.pdf} nach Fouriersynthese des Doppelspalts}
+\begin{tabular}{S[table-format=1.0] S S[table-format=3.1] S S S}
+    \toprule
+        {Maximum} & {\(P_{\text{exp}}\; [\unit{\pixel}]\)} & {\(P_{\text{theo}}\; [\unit{\pixel}]\)}&{\(\text{abs.Abw.}[\unit{\pixel}]\)} & {\(\text{proz.Abw.}[\unit{\percent}]\)} & {\(S[\sigma]\)} \\\midrule\addlinespace
+        \multicolumn{6}{c}{1 Ordnungen}\\\cmidrule(l{6cm}r{6cm}){1-6}
+        -1 & \num{-287(4)} & -277.0 & \num{10(4)} & \num{3.5(1.4)} & \num{2.5} \\
+       1 & \num{287(4)} & 277.0 & \num{10(4)} & \num{3.5(1.4)} & \num{2.5} \\
+\bottomrule
+\end{tabular}
+\label{table:Vergleich_positionen_theo_exp_doppelspalt_neu} 
+\end{table}
+\FloatBarrier
+
+Im Vergleich zu \zcref{table:Vergleich_positionen_theo_exp_doppelspalt} haben sich die Abweichungen für die Positionen der Maxima bei \(n=\num{1.48}\) anstatt \(n=1\) gemindert. 
+Damit hat sich meine Theorie, dass im Experiment darauf geachtet wurde, für die \enquote{1.\ Beugungsordnung beim Doppelspalt} das ganze 1.\ Nebenmaximum einzubeziehen und nicht nur bis zur Mitte des 1.\ Nebenpeaks, bestätigt. Man könnte für eine rigorose Überprüfung dieser augenfällig getroffenen Aussage die \(\chi_2\) Werte zwischen \zcref{fig:fouriersynthese_doppelspalt.pdf,fig:fouriersynthese_doppelspalt_neuewerte.pdf} vergleichen, aber Bruder vertrau meinen Augen. Für das kritische Bild ist jedoch rein augenfällig nicht erkennbar, welche Wert der theoretischen Ordnung besser ist. Die Zentrierung mithilfe des einzig erkannten Peaks, der evtl.\ nicht exakt in der Mitte ist, weil die Daten nicht ausreichend geglättet sind, sorgt hier für weitere Abweichung.
+
+\subsection{Doppelspaltbreite}
+Die Doppelspaltbreite wurde zu \(g=\qty{566(5)}{\micro\m}\) bestimmt, ein Gerätewert zum Vergliech liegt leider nicht vor.
+
+\subsection{Intensitätsasymetrie der experimentellen Daten}
+Bei fast allen exp.\ Datensets (erste Nebenmaxima im Beugungsbild des Doppelspalts in \zcref{fig:exp_doppelspalt_einhüllend}, aber auch in den Fouriersynthese-Objektbildern wie in den \zcref{fig:fouriersynthese.pdf,fig:fouriersynthese_doppelspalt.pdf}) sind die Intensitäten nicht achsensymetrisch um die Spaltmitte. Woran das liegt ist nicht bekannt.
+
+\subsection{Fazit}
+Der Versuch ist overhatet. Die Durchführung ist im Gegensatz zu vielen anderen Optikversuchen gut aus der Anleitung zu entnehmen, die Beschreibung der Justage, dem Umgang mit der Kamera und Gwiddyon ist gut im Skript dargestellt. Vor allem: Sobald die Justierung korrekt erfolgt ist und man den Dreh raus hat, an welchen Parametern man drehen kann, sind die Abläufe und Aufgaben sehr gut reproduzierbar (auch an den durchweg geringen Abweichungen erkennbar: Der Versuchsaufbau produziert genaue Ergebnisse und wurde korrekt bedient). Außerdem ist es auch einfach sehr befriedigend, die Objektbilder der Spalte scharf auf dem Computerbildschirm zu sehen. Das sieht schon sehr sexy aus:
+
+\xfigure{htbp}{width=0.5\textwidth}{Aufgabe4_spalt-ganz-auf.png}{Objektbild des Einfachspalts bei geöffentem Analysespalt}{Objektbild des Einfachspalts bei maximal geöffentem Analysespalt}
+
+Außerdem sieht man einfach wirklich beeindruckende Dinge, das Spaltexperiment ist so grundlegend, dass die Tatsache, dass man es mit Fouriertrafos beschreiben kann, sehr interessant und mindblowing ist. Als ich die Herleitung das erste mal gesehen habe, war ich sehr erstaunt. Mir war davor nicht bekannt, dass die physikalische Natur von Lichtwellen und Spalten die mathematische Funktion der Fouriertransformation beinhaltet. Die Aufnahmen die man macht, unterstreichen nicht nur die Spaltexperimente, sondern sind eben auch ein unfassbar anschauliches Beispiel für Fourierreihen. Zudem kann man bei genügend Zeit noch schöne Bilder wie die auf der titlepage machen.
+
+Zugegebenermaßen hat die Auswertung jetzt ewig gedauert und dementsprechend sehr anstrengend. Vor allem die 1.Aufgabe ist schlecht beschrieben. Die Plots haben natürlich auch ihre Zeit gekostet, das Zentrieren, das Einstellen von \verb|signal.find_peaks| bis Peaks richtig gefunden wurden, usw.\ Aber naja, wenigstens in der letzten PAP2 Auswertung nochmal schöne Plots.
